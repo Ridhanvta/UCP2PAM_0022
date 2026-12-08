@@ -34,4 +34,19 @@
     <color name="badge_tersedia_text">#1B5E20</color>
     <color name="badge_terjual_bg">#FFEBEE</color>
     <color name="badge_terjual_text">#B71C1C</color>
+
+    <color name="dark_primary">#A5D6A7</color>
+    <color name="dark_on_primary">#003910</color>
+    <color name="dark_primary_container">#175221</color>
+    <color name="dark_on_primary_container">#C7EBC8</color>
+    <color name="dark_secondary">#D7BFB6</color>
+    <color name="dark_on_secondary">#3B2721</color>
+    <color name="dark_background">#101A12</color>
+    <color name="dark_surface">#101A12</color>
+    <color name="dark_on_surface">#E0E9DF</color>
+    <color name="dark_surface_variant">#26372A</color>
+    <color name="dark_on_surface_variant">#C2D1C1</color>
+    <color name="dark_outline">#8C9B8D</color>
+    <color name="dark_error">#FFB4AB</color>
+    <color name="dark_on_error">#690005</color>
 </resources>

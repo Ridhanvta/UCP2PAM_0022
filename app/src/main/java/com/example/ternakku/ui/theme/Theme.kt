@@ -1,6 +1,5 @@
 package com.example.ternakku.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -10,33 +9,54 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import com.example.ternakku.R
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+@Composable
+private fun lightTernakColorScheme() = lightColorScheme(
+    primary = colorResource(R.color.primary_green),
+    onPrimary = colorResource(R.color.on_primary_white),
+    primaryContainer = colorResource(R.color.primary_container_green),
+    onPrimaryContainer = colorResource(R.color.on_primary_container_dark),
+    secondary = colorResource(R.color.secondary_amber),
+    onSecondary = colorResource(R.color.on_secondary_white),
+    secondaryContainer = colorResource(R.color.secondary_container_warm),
+    onSecondaryContainer = colorResource(R.color.on_secondary_container_dark),
+    background = colorResource(R.color.background_light),
+    onBackground = colorResource(R.color.text_primary_dark),
+    surface = colorResource(R.color.surface_white),
+    onSurface = colorResource(R.color.text_primary_dark),
+    surfaceVariant = colorResource(R.color.surface_variant_soft),
+    onSurfaceVariant = colorResource(R.color.text_secondary_muted),
+    outline = colorResource(R.color.outline_border),
+    error = colorResource(R.color.error_red),
+    onError = colorResource(R.color.on_error_white),
+    errorContainer = colorResource(R.color.error_container_soft),
+    onErrorContainer = colorResource(R.color.on_error_container_dark)
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+@Composable
+private fun darkTernakColorScheme() = darkColorScheme(
+    primary = colorResource(R.color.dark_primary),
+    onPrimary = colorResource(R.color.dark_on_primary),
+    primaryContainer = colorResource(R.color.dark_primary_container),
+    onPrimaryContainer = colorResource(R.color.dark_on_primary_container),
+    secondary = colorResource(R.color.dark_secondary),
+    onSecondary = colorResource(R.color.dark_on_secondary),
+    background = colorResource(R.color.dark_background),
+    onBackground = colorResource(R.color.dark_on_surface),
+    surface = colorResource(R.color.dark_surface),
+    onSurface = colorResource(R.color.dark_on_surface),
+    surfaceVariant = colorResource(R.color.dark_surface_variant),
+    onSurfaceVariant = colorResource(R.color.dark_on_surface_variant),
+    outline = colorResource(R.color.dark_outline),
+    error = colorResource(R.color.dark_error),
+    onError = colorResource(R.color.dark_on_error)
 )
 
 @Composable
 fun TernakKUTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -45,14 +65,13 @@ fun TernakKUTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+        darkTheme -> darkTernakColorScheme()
+        else -> lightTernakColorScheme()
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = ternakTypography(),
         content = content
     )
 }

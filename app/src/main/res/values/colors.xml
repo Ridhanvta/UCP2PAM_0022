@@ -7,4 +7,31 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="primary_green">#2E7D32</color>
+    <color name="on_primary_white">#FFFFFF</color>
+    <color name="primary_container_green">#C8E6C9</color>
+    <color name="on_primary_container_dark">#0D3B12</color>
+
+    <color name="secondary_amber">#8D6E63</color>
+    <color name="on_secondary_white">#FFFFFF</color>
+    <color name="secondary_container_warm">#EFEBE9</color>
+    <color name="on_secondary_container_dark">#3E2723</color>
+
+    <color name="background_light">#F7FAF7</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="surface_variant_soft">#E8F0E8</color>
+    <color name="text_primary_dark">#1A1C19</color>
+    <color name="text_secondary_muted">#526053</color>
+    <color name="outline_border">#BFC9BF</color>
+
+    <color name="error_red">#BA1A1A</color>
+    <color name="on_error_white">#FFFFFF</color>
+    <color name="error_container_soft">#FFDAD6</color>
+    <color name="on_error_container_dark">#410002</color>
+
+    <color name="badge_tersedia_bg">#E8F5E9</color>
+    <color name="badge_tersedia_text">#1B5E20</color>
+    <color name="badge_terjual_bg">#FFEBEE</color>
+    <color name="badge_terjual_text">#B71C1C</color>
 </resources>

@@ -57,7 +57,8 @@
     <string name="msg_proses">Memproses permintaan…</string>
     <string name="err_field_wajib">Semua kolom wajib harus diisi.</string>
     <string name="err_email_invalid">Format email tidak valid.</string>
-    <string name="err_password_pendek">Password minimal 6 karakter.</string>
+    <string name="err_password_pendek">Password minimal 8 karakter.</string>
+    <string name="err_username_invalid">Username minimal 3 karakter dan tidak boleh mengandung spasi.</string>
     <string name="err_harga_invalid">Harga harus berupa angka lebih dari 0.</string>
     <string name="err_tanggal_invalid">Format tanggal lahir harus YYYY-MM-DD.</string>
     <string name="err_jaringan">Gagal terhubung ke server. Periksa koneksi internet atau server backend.</string>

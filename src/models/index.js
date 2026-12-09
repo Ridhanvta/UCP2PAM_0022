@@ -16,6 +16,7 @@ const connectDB = async () => {
     console.log('Database Syncronized!');
   } catch (error) {
     console.error('Connection Error:', error);
+    throw error;
   }
 };
 

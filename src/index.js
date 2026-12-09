@@ -25,9 +25,11 @@ app.get('/health', async (req, res) => {
   }
 });
 app.use('/api/v1', routes);
-connectDB();
-
 const PORT = process.env.PORT;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}).catch(() => {
+  process.exitCode = 1;
 });

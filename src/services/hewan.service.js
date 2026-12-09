@@ -1,4 +1,5 @@
 const { db } = require('../models');
+const { Op } = require('sequelize');
 
 class HewanService {
   static async create(payload) {
@@ -14,15 +15,27 @@ class HewanService {
     }
   }
 
-  static async getAll() {
+  static async getAll(query = '') {
+    const keyword = typeof query === 'string' ? query.trim() : '';
+    const where = keyword ? {
+      [Op.or]: [
+        { nama: { [Op.like]: `%${keyword}%` } },
+        { jenis: { [Op.like]: `%${keyword}%` } }
+      ]
+    } : undefined;
     return await db.Hewan.findAll({
+      where,
       order: [['createdAt', 'DESC']]
     });
   }
 
   static async getById(id, transaction = null) {
     const hewan = await db.Hewan.findByPk(id, { transaction });
-    if (!hewan) throw new Error('Hewan tidak ditemukan');
+    if (!hewan) {
+      const error = new Error('Hewan tidak ditemukan');
+      error.status = 404;
+      throw error;
+    }
     return hewan;
   }
 

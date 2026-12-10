@@ -16,7 +16,6 @@
     <dimen name="icon_size_small">18dp</dimen>
     <dimen name="icon_size_medium">24dp</dimen>
     <dimen name="icon_size_large">48dp</dimen>
-    <dimen name="logo_auth_size">64dp</dimen>
     <dimen name="loading_indicator_size">40dp</dimen>
 
     <dimen name="corner_radius_small">8dp</dimen>

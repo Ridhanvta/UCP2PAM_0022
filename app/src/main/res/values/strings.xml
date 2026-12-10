@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">TernakKU</string>
-    <string name="app_tagline">Manajemen Katalog &amp; Inventaris Ternak</string>
+    <string name="cd_logo_ternakku">Logo TernakKU</string>
+    <string name="auth_form_section">Informasi akun</string>
     <string name="title_login">Masuk ke TernakKU</string>
     <string name="subtitle_login">Silakan masuk menggunakan akun terdaftar untuk mengelola katalog ternak</string>
     <string name="title_register">Daftar Akun Baru</string>
@@ -17,6 +18,9 @@
     <string name="dialog_logout_title">Konfirmasi Keluar</string>
     <string name="dialog_logout_msg">Apakah Anda yakin ingin keluar dari sesi saat ini?</string>
     <string name="title_daftar_hewan">Katalog Ternak</string>
+    <string name="catalog_overview">RINGKASAN KATALOG</string>
+    <string name="catalog_count">%1$d hewan terdata</string>
+    <string name="catalog_available">%1$d tersedia untuk dijual</string>
     <string name="hint_cari_hewan">Cari nama atau jenis hewan…</string>
     <string name="cd_cari">Ikon pencarian</string>
     <string name="cd_hapus_cari">Hapus kata kunci pencarian</string>
@@ -29,6 +33,7 @@
     <string name="format_harga">Rp %,d</string>
     <string name="tanggal_kosong">Tidak dicantumkan</string>
     <string name="title_detail_hewan">Detail Data Hewan</string>
+    <string name="detail_information">Informasi ternak</string>
     <string name="cd_kembali">Kembali</string>
     <string name="label_id_hewan">ID Hewan</string>
     <string name="label_nama_hewan">Nama Hewan</string>
@@ -44,6 +49,7 @@
     <string name="btn_ya_hapus">Ya, Hapus</string>
     <string name="title_tambah_hewan">Tambah Hewan</string>
     <string name="title_edit_hewan">Edit Hewan</string>
+    <string name="form_intro">Lengkapi informasi ternak agar katalog tetap rapi dan mudah dicari.</string>
     <string name="label_input_nama">Nama Hewan</string>
     <string name="label_input_jenis">Jenis Hewan (mis. Sapi, Kambing, Ayam)</string>
     <string name="label_input_tgl_lahir">Tanggal Lahir (Opsional, YYYY-MM-DD)</string>

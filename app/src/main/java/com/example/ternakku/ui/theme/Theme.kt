@@ -22,6 +22,7 @@ private fun lightTernakColorScheme() = lightColorScheme(
     onSecondary = colorResource(R.color.on_secondary_white),
     secondaryContainer = colorResource(R.color.secondary_container_warm),
     onSecondaryContainer = colorResource(R.color.on_secondary_container_dark),
+    tertiary = colorResource(R.color.accent_coral),
     background = colorResource(R.color.background_light),
     onBackground = colorResource(R.color.text_primary_dark),
     surface = colorResource(R.color.surface_white),
@@ -43,6 +44,9 @@ private fun darkTernakColorScheme() = darkColorScheme(
     onPrimaryContainer = colorResource(R.color.dark_on_primary_container),
     secondary = colorResource(R.color.dark_secondary),
     onSecondary = colorResource(R.color.dark_on_secondary),
+    secondaryContainer = colorResource(R.color.dark_secondary_container),
+    onSecondaryContainer = colorResource(R.color.dark_on_secondary_container),
+    tertiary = colorResource(R.color.dark_secondary),
     background = colorResource(R.color.dark_background),
     onBackground = colorResource(R.color.dark_on_surface),
     surface = colorResource(R.color.dark_surface),
@@ -51,7 +55,9 @@ private fun darkTernakColorScheme() = darkColorScheme(
     onSurfaceVariant = colorResource(R.color.dark_on_surface_variant),
     outline = colorResource(R.color.dark_outline),
     error = colorResource(R.color.dark_error),
-    onError = colorResource(R.color.dark_on_error)
+    onError = colorResource(R.color.dark_on_error),
+    errorContainer = colorResource(R.color.dark_error_container),
+    onErrorContainer = colorResource(R.color.dark_on_error_container)
 )
 
 @Composable

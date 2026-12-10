@@ -1,52 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="primary_green">#2E7D32</color>
+    <color name="primary_green">#123C4A</color>
     <color name="on_primary_white">#FFFFFF</color>
-    <color name="primary_container_green">#C8E6C9</color>
-    <color name="on_primary_container_dark">#0D3B12</color>
+    <color name="primary_container_green">#D6F2EF</color>
+    <color name="on_primary_container_dark">#123C4A</color>
 
-    <color name="secondary_amber">#8D6E63</color>
+    <color name="secondary_amber">#007F7A</color>
     <color name="on_secondary_white">#FFFFFF</color>
-    <color name="secondary_container_warm">#EFEBE9</color>
-    <color name="on_secondary_container_dark">#3E2723</color>
+    <color name="secondary_container_warm">#D6F2EF</color>
+    <color name="on_secondary_container_dark">#064B50</color>
 
-    <color name="background_light">#F7FAF7</color>
+    <color name="background_light">#F5F7F4</color>
     <color name="surface_white">#FFFFFF</color>
-    <color name="surface_variant_soft">#E8F0E8</color>
-    <color name="text_primary_dark">#1A1C19</color>
-    <color name="text_secondary_muted">#526053</color>
-    <color name="outline_border">#BFC9BF</color>
+    <color name="surface_variant_soft">#EAF0EF</color>
+    <color name="text_primary_dark">#17313B</color>
+    <color name="text_secondary_muted">#597079</color>
+    <color name="outline_border">#C4D4D5</color>
+    <color name="accent_coral">#E9775C</color>
+    <color name="accent_coral_soft">#FFF0EA</color>
 
     <color name="error_red">#BA1A1A</color>
     <color name="on_error_white">#FFFFFF</color>
     <color name="error_container_soft">#FFDAD6</color>
     <color name="on_error_container_dark">#410002</color>
 
-    <color name="badge_tersedia_bg">#E8F5E9</color>
-    <color name="badge_tersedia_text">#1B5E20</color>
-    <color name="badge_terjual_bg">#FFEBEE</color>
-    <color name="badge_terjual_text">#B71C1C</color>
+    <color name="badge_tersedia_bg">#D9F4E9</color>
+    <color name="badge_tersedia_text">#086553</color>
+    <color name="badge_terjual_bg">#FFF0EA</color>
+    <color name="badge_terjual_text">#A84A32</color>
 
-    <color name="dark_primary">#A5D6A7</color>
-    <color name="dark_on_primary">#003910</color>
-    <color name="dark_primary_container">#175221</color>
-    <color name="dark_on_primary_container">#C7EBC8</color>
-    <color name="dark_secondary">#D7BFB6</color>
-    <color name="dark_on_secondary">#3B2721</color>
-    <color name="dark_background">#101A12</color>
-    <color name="dark_surface">#101A12</color>
-    <color name="dark_on_surface">#E0E9DF</color>
-    <color name="dark_surface_variant">#26372A</color>
-    <color name="dark_on_surface_variant">#C2D1C1</color>
-    <color name="dark_outline">#8C9B8D</color>
+    <color name="dark_primary">#75D5CC</color>
+    <color name="dark_on_primary">#003C3B</color>
+    <color name="dark_primary_container">#075C5A</color>
+    <color name="dark_on_primary_container">#B9F0E9</color>
+    <color name="dark_secondary">#FFAE97</color>
+    <color name="dark_on_secondary">#5B261B</color>
+    <color name="dark_secondary_container">#304B4E</color>
+    <color name="dark_on_secondary_container">#C9F1EC</color>
+    <color name="dark_background">#10242C</color>
+    <color name="dark_surface">#172E37</color>
+    <color name="dark_on_surface">#E0EEED</color>
+    <color name="dark_surface_variant">#2B444C</color>
+    <color name="dark_on_surface_variant">#BDD0D1</color>
+    <color name="dark_outline">#849CA3</color>
     <color name="dark_error">#FFB4AB</color>
     <color name="dark_on_error">#690005</color>
+    <color name="dark_error_container">#782D2A</color>
+    <color name="dark_on_error_container">#FFDAD6</color>
 </resources>

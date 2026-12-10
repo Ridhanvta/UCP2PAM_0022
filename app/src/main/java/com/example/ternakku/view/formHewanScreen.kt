@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -98,12 +99,19 @@ fun FormHewanScreen(
                     )
                 }
 
+                Text(
+                    text = stringResource(id = R.string.form_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
                 OutlinedTextField(
                     value = uiState.form.nama,
                     onValueChange = viewModel::onNamaChange,
                     label = { Text(text = stringResource(id = R.string.label_input_nama)) },
                     singleLine = true,
                     enabled = !uiState.isSubmitting,
+                    shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_medium)),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -113,6 +121,7 @@ fun FormHewanScreen(
                     label = { Text(text = stringResource(id = R.string.label_input_jenis)) },
                     singleLine = true,
                     enabled = !uiState.isSubmitting,
+                    shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_medium)),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -123,6 +132,7 @@ fun FormHewanScreen(
                     supportingText = { Text(text = stringResource(id = R.string.helper_tgl_lahir)) },
                     singleLine = true,
                     enabled = !uiState.isSubmitting,
+                    shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_medium)),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -133,6 +143,7 @@ fun FormHewanScreen(
                     singleLine = true,
                     enabled = !uiState.isSubmitting,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_medium)),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -177,6 +188,7 @@ fun FormHewanScreen(
                 Button(
                     onClick = { viewModel.simpanHewan(editId) },
                     enabled = !uiState.isSubmitting,
+                    shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_medium)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(dimensionResource(id = R.dimen.button_height))

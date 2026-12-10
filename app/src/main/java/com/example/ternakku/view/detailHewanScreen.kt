@@ -123,7 +123,37 @@ fun DetailHewanScreen(
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_medium)),
+                        shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_large)),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large)),
+                            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.space_small))
+                        ) {
+                            Text(
+                                text = hewan.jenis.uppercase(Locale.forLanguageTag("id-ID")),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f)
+                            )
+                            Text(
+                                text = hewan.nama,
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimary
+                            )
+                            Text(
+                                text = hargaFormatted,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onPrimary
+                            )
+                            StatusBadge(status = hewan.status)
+                        }
+                    }
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(dimensionResource(id = R.dimen.corner_radius_large)),
                         elevation = CardDefaults.cardElevation(
                             defaultElevation = dimensionResource(id = R.dimen.card_elevation)
                         ),
@@ -137,19 +167,11 @@ fun DetailHewanScreen(
                                 .padding(dimensionResource(id = R.dimen.padding_medium)),
                             verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.space_medium))
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = hewan.nama,
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                StatusBadge(status = hewan.status)
-                            }
+                            Text(
+                                text = stringResource(id = R.string.detail_information),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
 
                             HorizontalDivider()
 
@@ -158,20 +180,12 @@ fun DetailHewanScreen(
                                 value = hewan.id.toString()
                             )
                             DetailBarisItem(
-                                label = stringResource(id = R.string.label_nama_hewan),
-                                value = hewan.nama
-                            )
-                            DetailBarisItem(
                                 label = stringResource(id = R.string.label_jenis_hewan),
                                 value = hewan.jenis
                             )
                             DetailBarisItem(
                                 label = stringResource(id = R.string.label_tanggal_lahir),
                                 value = tanggalTampil
-                            )
-                            DetailBarisItem(
-                                label = stringResource(id = R.string.label_harga_hewan),
-                                value = hargaFormatted
                             )
                         }
                     }

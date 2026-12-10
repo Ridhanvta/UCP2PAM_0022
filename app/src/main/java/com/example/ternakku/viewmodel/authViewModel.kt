@@ -75,6 +75,10 @@ class AuthViewModel(
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_email_invalid)) }
             return
         }
+        if (current.password.toByteArray(Charsets.UTF_8).size > 72) {
+            _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_password_panjang)) }
+            return
+        }
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
@@ -114,17 +118,21 @@ class AuthViewModel(
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_field_wajib)) }
             return
         }
-        val username = current.username.trim()
-        if (username.length < 3 || username.any(Char::isWhitespace)) {
+        val username = current.username
+        if (username.length !in 3..50 || !Regex("^[\\p{L}\\p{N}]+$").matches(username)) {
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_username_invalid)) }
             return
         }
-        if (!Patterns.EMAIL_ADDRESS.matcher(current.email.trim()).matches()) {
+        if (current.email.trim().length > 254 || !Patterns.EMAIL_ADDRESS.matcher(current.email.trim()).matches()) {
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_email_invalid)) }
             return
         }
         if (current.password.length < 8) {
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_password_pendek)) }
+            return
+        }
+        if (current.password.toByteArray(Charsets.UTF_8).size > 72) {
+            _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_password_panjang)) }
             return
         }
 

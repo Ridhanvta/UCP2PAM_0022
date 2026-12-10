@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ternakku.R
 import com.example.ternakku.modeldata.FormHewanState
+import com.example.ternakku.modeldata.StatusHewan
 import com.example.ternakku.modeldata.toFormState
 import com.example.ternakku.modeldata.toHewanRequest
 import com.example.ternakku.repositori.ApiResult
@@ -16,6 +17,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.text.ParseException
 import java.util.Locale
+import java.util.Date
 
 data class FormHewanUiState(
     val form: FormHewanState = FormHewanState(),
@@ -97,6 +99,18 @@ class FormHewanViewModel(
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_field_wajib)) }
             return
         }
+        if (form.nama.trim().length > 255 || form.jenis.trim().length > 255) {
+            _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_field_panjang)) }
+            return
+        }
+        if (!Regex("^[\\p{L}\\p{N} ]+$").matches(form.nama)) {
+            _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_nama_invalid)) }
+            return
+        }
+        if (form.status !in StatusHewan.opsiStatus) {
+            _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_status_invalid)) }
+            return
+        }
 
         val hargaAngka = form.harga.filter { it.isDigit() }.toIntOrNull() ?: 0
         if (hargaAngka <= 0) {
@@ -107,6 +121,10 @@ class FormHewanViewModel(
         val tglTrimmed = form.tanggalLahir.trim()
         if (tglTrimmed.isNotEmpty() && !isValidDate(tglTrimmed)) {
             _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_tanggal_invalid)) }
+            return
+        }
+        if (tglTrimmed.isNotEmpty() && isFutureDate(tglTrimmed)) {
+            _uiState.update { it.copy(errorMessage = UiMessage.Resource(R.string.err_tanggal_masa_depan)) }
             return
         }
 
@@ -166,5 +184,10 @@ class FormHewanViewModel(
         } catch (_: ParseException) {
             false
         }
+    }
+
+    private fun isFutureDate(value: String): Boolean {
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply { isLenient = false }
+        return formatter.parse(value)?.after(Date()) == true
     }
 }
